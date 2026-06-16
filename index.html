@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seminario: Tus Datos Importan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Seminario: Tus Datos Importan</h1>
+        <p class="subtitle">Concientización Digital y Privacidad en la Red</p>
+    </header>
+
+    <main class="container">
+        
+        <section id="sec-formulario" class="card">
+            <h2>Registro y Hábitos de Seguridad</h2>
+            <p>Por favor, completa tus datos para el seminario y responde la breve encuesta sobre tus hábitos digitales.</p>
+            
+            <form id="quiz-form">
+                <div class="form-group">
+                    <label for="nombre">Nombre y Apellido:</label>
+                    <input type="text" id="nombre" required placeholder="Ej. Juan Pérez">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Correo Electrónico:</label>
+                    <input type="email" id="email" required placeholder="ejemplo@correo.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="telefono">Teléfono / WhatsApp:</label>
+                    <input type="tel" id="telefono" required placeholder="Ej. +54 9 11 1234-5678">
+                </div>
+
+                <div class="checkbox-group consent-box">
+                    <input type="checkbox" id="consentimiento">
+                    <label for="consentimiento" class="legal-text">
+                        Deseo recibir información sobre cursos, talleres y eventos de tecnología y ciberseguridad y autorizo el uso de mi correo electrónico para dicho fin.
+                    </label>
+                </div>
+
+                <hr>
+
+                <h3>Tus Hábitos Digitales</h3>
+                <p class="instruction">Selecciona las casillas de las acciones que realizas habitualmente:</p>
+
+                <div class="checkbox-list">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p1" class="habit-check">
+                        <label for="p1">Uso contraseñas distintas en cada servicio.</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p2" class="habit-check">
+                        <label for="p2">Tengo activado el doble factor de autenticación (2FA).</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p3" class="habit-check">
+                        <label for="p3">Mi perfil en redes sociales es totalmente privado.</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p4" class="habit-check">
+                        <label for="p4">No comparto mi ubicación en tiempo real públicamente.</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p5" class="habit-check">
+                        <label for="p5">No acepto solicitudes de desconocidos en mis redes.</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p6" class="habit-check">
+                        <label for="p6">Verifico minuciosamente los enlaces (URLs) antes de abrirlos.</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p7" class="habit-check">
+                        <label for="p7">Mantengo actualizado el sistema operativo y apps de mi dispositivo.</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p8" class="habit-check">
+                        <label for="p8">Pienso críticamente el impacto de la información antes de publicar.</label>
+                    </div>
+                </div>
+
+                <button type="submit" id="btn-enviar" class="btn">Ver Resultado</button>
+            </form>
+        </section>
+
+        <section id="sec-resultado" class="card hidden">
+            <h2>Tu Nivel de Riesgo Digital</h2>
+            <div class="score-container">
+                <div id="score-badge" class="badge">0 / 100</div>
+                <h3 id="risk-level">Calculando...</h3>
+                <p id="risk-description"></p>
+            </div>
+            <button id="btn-revelar" class="btn btn-danger">¿Qué sabe este sitio web sobre mí?</button>
+        </section>
+
+        <section id="sec-impacto" class="card hidden">
+            <h2 class="alert-title">🕵️ Lo que tu dispositivo reveló sobre vos</h2>
+            <p>Sin instalar nada, de forma completamente legítima y silenciosa, cualquier página web que visites puede extraer los siguientes datos técnicos a través de JavaScript estándar:</p>
+            
+            <div class="data-grid">
+                <div class="data-category">
+                    <h3>Conexión y Red (Vía API Pública)</h3>
+                    <ul>
+                        <li><strong>Dirección IP:</strong> <span id="data-ip" class="tech-data">Cargando...</span></li>
+                        <li><strong>País:</strong> <span id="data-pais" class="tech-data">Cargando...</span></li>
+                        <li><strong>Región:</strong> <span id="data-region" class="tech-data">Cargando...</span></li>
+                        <li><strong>Ciudad aprox:</strong> <span id="data-ciudad" class="tech-data">Cargando...</span></li>
+                        <li><strong>Proveedor (ISP):</strong> <span id="data-isp" class="tech-data">Cargando...</span></li>
+                    </ul>
+                </div>
+
+                <div class="data-category">
+                    <h3>Sistema y Navegador</h3>
+                    <ul>
+                        <li><strong>Sistema Operativo:</strong> <span id="data-so" class="tech-data"></span></li>
+                        <li><strong>Navegador:</strong> <span id="data-navegador" class="tech-data"></span></li>
+                        <li><strong>Idioma Preferido:</strong> <span id="data-idioma" class="tech-data"></span></li>
+                        <li><strong>Zona Horaria:</strong> <span id="data-timezone" class="tech-data"></span></li>
+                        <li><strong>Fecha y Hora Local:</strong> <span id="data-hora" class="tech-data"></span></li>
+                    </ul>
+                </div>
+
+                <div class="data-category">
+                    <h3>Hardware y Pantalla</h3>
+                    <ul>
+                        <li><strong>Tipo de Dispositivo:</strong> <span id="data-tipo-disp" class="tech-data"></span></li>
+                        <li><strong>Resolución de Pantalla:</strong> <span id="data-resolucion" class="tech-data"></span></li>
+                        <li><strong>Tamaño de Ventana:</strong> <span id="data-ventana" class="tech-data"></span></li>
+                        <li><strong>Profundidad de Color:</strong> <span id="data-color" class="tech-data"></span></li>
+                        <li><strong>Núcleos de CPU (estimado):</strong> <span id="data-cpu" class="tech-data"></span></li>
+                        <li><strong>Memoria RAM (estimada):</strong> <span id="data-ram" class="tech-data"></span></li>
+                        <li><strong>Soporte Táctil:</strong> <span id="data-tactil" class="tech-data"></span></li>
+                    </ul>
+                </div>
+
+                <div class="data-category">
+                    <h3>Rastros de Navegación</h3>
+                    <ul>
+                        <li><strong>URL Visitada:</strong> <span id="data-url" class="tech-data break-word"></span></li>
+                        <li><strong>Procedencia (Referer):</strong> <span id="data-referer" class="tech-data break-word"></span></li>
+                        <li class="ua-item"><strong>User Agent Completo:</strong> <span id="data-ua" class="tech-data text-small"></span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="geo-box" class="geo-container text-center">
+                <h3>📍 Geolocalización Satelital (Alta Precisión)</h3>
+                <p id="geo-status">Solicitando permiso de ubicación al navegador...</p>
+                <div id="geo-datos" class="hidden">
+                    <p><strong>Latitud:</strong> <span id="geo-lat"></span> | <strong>Longitud:</strong> <span id="geo-lon"></span></p>
+                    <p><strong>Precisión:</strong> ± <span id="geo-acc"></span> metros</p>
+                    <a id="geo-mapa" href="#" target="_blank" class="btn btn-maps">📍 Ver mi ubicación exacta en Google Maps</a>
+                </div>
+            </div>
+
+            <div class="concientizacion-box">
+                <h3>💡 Reflexión Final para el Seminario</h3>
+                <p>Todos los datos mostrados arriba fueron extraídos <strong>de forma automática e instantánea</strong> por este navegador en cuanto entraste a la web. No tuviste que escribirlos en ningún lado.</p>
+                <p>Aunque gran parte de esta información se utiliza legítimamente para adaptar los sitios web a tu pantalla o idioma, los ciberdelincuentes y las empresas publicitarias masivas cruzan estas variables (técnica conocida como <em>Device Fingerprinting</em>) para rastrear tu comportamiento sin tu consentimiento explícito.</p>
+                <p><strong>Tus datos valen oro. ¡Protegelos adoptando hábitos seguros!</strong></p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Seminario "Tus Datos Importan" - Concientización sobre Ciberseguridad.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
